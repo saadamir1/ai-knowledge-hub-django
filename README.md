@@ -52,8 +52,8 @@ Set `USE_BEDROCK=True` and configure AWS credentials for Bedrock integration.
 
 ## 📋 Development Progress
 
-- [ ] Phase 1: Django setup + Auth
-- [ ] Phase 2: Document upload & storage
+- [x] Phase 1: Django setup + Auth
+- [x] Phase 2: Document upload & storage
 - [ ] Phase 3: Mock AI processing
 - [ ] Phase 4: AWS Bedrock integration
 - [ ] Phase 5: Basic frontend
