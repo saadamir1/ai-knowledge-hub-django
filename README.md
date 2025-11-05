@@ -304,6 +304,69 @@ All responses are in JSON format:
 
 ---
 
+### 🧠 AI & Prompts Endpoints
+
+#### Ask Question
+- **URL:** `/api/ask/`
+- **Method:** `POST`
+- **Auth:** Required
+- **Body:**
+```json
+{
+  "query_text": "What is artificial intelligence?",
+  "document_ids": [1, 2],
+  "session_id": 1
+}
+```
+- **Response:**
+```json
+{
+  "query": {
+    "id": 1,
+    "query_text": "What is artificial intelligence?",
+    "response_text": "Based on your document...",
+    "model_used": "mock-ai",
+    "processing_time": 0.75
+  },
+  "session": {
+    "id": 1,
+    "title": "AI Discussion",
+    "query_count": 1
+  }
+}
+```
+
+#### Summarize Document
+- **URL:** `/api/summarize/{id}/`
+- **Method:** `POST`
+- **Auth:** Required
+- **Response:**
+```json
+{
+  "id": 1,
+  "title": "My Document",
+  "summary": "This document discusses..."
+}
+```
+
+#### List AI Sessions
+- **URL:** `/api/prompts/sessions/`
+- **Method:** `GET`
+- **Auth:** Required
+- **Response:**
+```json
+[
+  {
+    "id": 1,
+    "title": "AI Discussion",
+    "created_at": "2024-01-01T00:00:00Z",
+    "query_count": 3
+  }
+]
+```
+
+---
+
 ### 📊 Status Codes
 
 - `200` - Success
@@ -406,7 +469,11 @@ curl -X POST http://127.0.0.1:8000/api/documents/upload-url/ \
   - Document CRUD operations
   - User-specific document storage
   
-- [ ] **Phase 3**: Mock AI processing
+- [x] **Phase 3**: Mock AI processing
+  - Document summarization
+  - Q&A system with keyword matching
+  - Query session management
+  - Mock AI responses (no external costs)
   - Basic text summarization
   - Simple Q&A system
   - Query session management

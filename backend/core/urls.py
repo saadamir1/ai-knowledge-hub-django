@@ -24,6 +24,7 @@ urlpatterns = [
     path('api/auth/', include('apps.auth.urls')),
     path('api/documents/', include('apps.documents.urls')),
     path('api/prompts/', include('apps.prompts.urls')),
+    path('api/', include('apps.prompts.urls')),  # Direct access to AI endpoints
     path('', include('apps.documents.urls')),  # Frontend routes
 ]
 
