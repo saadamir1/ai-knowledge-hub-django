@@ -7,6 +7,8 @@ from .models import PromptSession, Query
 from .serializers import PromptSessionSerializer, CreateQuerySerializer, QuerySerializer
 from apps.documents.models import Document
 from .ai_utils import mock_answer_question, mock_summarize_text, get_processing_time
+from .bedrock_utils import bedrock_answer_question, bedrock_summarize_text, generate_document_embeddings
+from django.conf import settings
 import time
 
 class PromptSessionListView(generics.ListCreateAPIView):
@@ -52,17 +54,28 @@ def ask_question(request):
     # Get documents
     documents = Document.objects.filter(id__in=document_ids, user=request.user) if document_ids else []
     
-    # Process with mock AI
+    # Process with AI (Bedrock or Mock)
     start_time = time.time()
-    response_text = mock_answer_question(query_text, documents)
-    processing_time = get_processing_time()
+    if settings.USE_BEDROCK:
+        try:
+            response_text = bedrock_answer_question(query_text, documents)
+            model_used = settings.BEDROCK_MODEL
+        except Exception as e:
+            response_text = f"Bedrock error: {str(e)}. Falling back to mock AI."
+            response_text += "\n\n" + mock_answer_question(query_text, documents)
+            model_used = 'mock-fallback'
+    else:
+        response_text = mock_answer_question(query_text, documents)
+        model_used = 'mock-ai'
+    
+    processing_time = time.time() - start_time
     
     # Create query record
     query = Query.objects.create(
         session=session,
         query_text=query_text,
         response_text=response_text,
-        model_used='mock-ai',
+        model_used=model_used,
         processing_time=processing_time
     )
     
@@ -85,8 +98,18 @@ def summarize_document(request, pk):
         return Response({'error': 'Document has no content to summarize'}, 
                        status=status.HTTP_400_BAD_REQUEST)
     
-    # Generate summary using mock AI
-    summary = mock_summarize_text(document.content)
+    # Generate summary using AI (Bedrock or Mock)
+    if settings.USE_BEDROCK:
+        try:
+            summary = bedrock_summarize_text(document.content)
+        except Exception as e:
+            summary = f"Bedrock error: {str(e)}. Using mock summary: " + mock_summarize_text(document.content)
+    else:
+        summary = mock_summarize_text(document.content)
+    
+    # Generate embeddings if using Bedrock
+    if settings.USE_BEDROCK:
+        generate_document_embeddings(document)
     
     # Update document
     document.summary = summary

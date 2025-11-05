@@ -105,6 +105,15 @@ MAX_UPLOAD_SIZE=10485760       # 10MB limit
 ALLOWED_FILE_TYPES=pdf,txt,docx
 ```
 
+### AWS Bedrock Setup (Optional)
+
+1. **Enable Bedrock:** Set `USE_BEDROCK=True` in `.env`
+2. **AWS Credentials:** Add your AWS credentials to `.env`
+3. **Test Connection:** `python manage.py test_bedrock`
+4. **Model Access:** Ensure you have access to Claude/Titan models in AWS Console
+
+**Note:** The system automatically falls back to mock AI if Bedrock fails.
+
 ## 🔌 API Documentation
 
 ### Base URL
@@ -474,11 +483,13 @@ curl -X POST http://127.0.0.1:8000/api/documents/upload-url/ \
   - Q&A system with keyword matching
   - Query session management
   - Mock AI responses (no external costs)
-  - Basic text summarization
-  - Simple Q&A system
-  - Query session management
   
-- [ ] **Phase 4**: AWS Bedrock integration
+- [x] **Phase 4**: AWS Bedrock integration
+  - Claude/Titan model integration
+  - Vector embeddings generation
+  - Advanced AI responses
+  - Configurable AI backend (mock/real)
+  - Automatic fallback to mock AI
   - Claude/Titan model integration
   - Vector embeddings
   - Advanced AI responses
