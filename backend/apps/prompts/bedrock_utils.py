@@ -22,9 +22,16 @@ class BedrockClient:
             raise Exception("Bedrock not configured")
         
         try:
+            # Claude v3 format
             body = {
-                "prompt": f"\n\nHuman: {prompt}\n\nAssistant:",
-                "max_tokens_to_sample": max_tokens,
+                "anthropic_version": "bedrock-2023-05-31",
+                "max_tokens": max_tokens,
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
                 "temperature": 0.7,
                 "top_p": 0.9
             }
@@ -35,7 +42,7 @@ class BedrockClient:
             )
             
             result = json.loads(response['body'].read())
-            return result.get('completion', '').strip()
+            return result.get('content', [{}])[0].get('text', '').strip()
             
         except ClientError as e:
             raise Exception(f"Bedrock error: {str(e)}")
