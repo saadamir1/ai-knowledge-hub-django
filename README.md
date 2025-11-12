@@ -490,9 +490,12 @@ curl -X POST http://127.0.0.1:8000/api/documents/upload-url/ \
   - Advanced AI responses
   - Configurable AI backend (mock/real)
   - Automatic fallback to mock AI
-  - Claude/Titan model integration
-  - Vector embeddings
-  - Advanced AI responses
+  
+- [x] **v0.1.0 MVP**: Basic AI Knowledge Hub
+  - Core API functionality working
+  - Basic Bedrock integration
+  - Document upload and Q&A system
+  - Ready for advanced features
   
 - [ ] **Phase 5**: Basic frontend
   - HTML/JS interface
